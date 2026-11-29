@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#f7f7f4"/>
+  <!-- Architectural triangulation grid (Type 6 · Vigil / Compass) -->
+  <g stroke="#141414" stroke-opacity="0.14" stroke-width="1.2" fill="none">
+    <line x1="120" y1="600" x2="780" y2="600"/>
+    <line x1="450" y1="160" x2="450" y2="1040"/>
+    <line x1="180" y1="260" x2="720" y2="940"/>
+    <line x1="720" y1="260" x2="180" y2="940"/>
+    <circle cx="450" cy="560" r="290"/>
+    <circle cx="450" cy="560" r="210" stroke-dasharray="4 6"/>
+    <circle cx="450" cy="560" r="130"/>
+  </g>
+  <!-- Wireframe shield / compass triangulation -->
+  <g fill="none" stroke="#141414" stroke-width="2">
+    <polygon points="450,230 690,460 610,830 290,830 210,460"/>
+    <polygon points="450,310 620,480 560,760 340,760 280,480" stroke-opacity="0.45" stroke-width="1.2"/>
+    <line x1="450" y1="230" x2="450" y2="890" stroke-opacity="0.35"/>
+    <line x1="210" y1="460" x2="690" y2="460" stroke-opacity="0.35"/>
+  </g>
+  <!-- Prussian blue focal vector -->
+  <g fill="none" stroke="#1e3a8a" stroke-width="3">
+    <polygon points="450,375 565,560 450,745 335,560"/>
+    <line x1="450" y1="230" x2="450" y2="375"/>
+    <circle cx="450" cy="560" r="36" fill="#1e3a8a" fill-opacity="0.1"/>
+  </g>
+  <!-- Vermilion beacon dot -->
+  <circle cx="690" cy="460" r="8" fill="#c81e1e"/>
+  <circle cx="690" cy="460" r="18" fill="none" stroke="#c81e1e" stroke-width="1.2" stroke-opacity="0.45"/>
+  <!-- Editorial plate typography -->
+  <g fill="#141414" font-family="Georgia, 'Songti SC', serif">
+    <text x="450" y="960" text-anchor="middle" font-size="68" letter-spacing="14" font-weight="400">06</text>
+  </g>
+  <g fill="#525252" font-family="'SF Mono', ui-monospace, monospace" font-size="18" letter-spacing="8">
+    <text x="450" y="1012" text-anchor="middle">VIGIL // TRIANGULATION</text>
+  </g>
+</svg>

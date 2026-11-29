@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#f7f7f4"/>
+  <!-- Soaring astrolabe horizon arcs (Type 7 · Horizon) -->
+  <g fill="none" stroke="#141414" stroke-opacity="0.16" stroke-width="1.2">
+    <ellipse cx="450" cy="560" rx="340" ry="130" transform="rotate(-24 450 560)"/>
+    <ellipse cx="450" cy="560" rx="340" ry="130" transform="rotate(18 450 560)"/>
+    <ellipse cx="450" cy="560" rx="260" ry="260" stroke-dasharray="3 7"/>
+    <line x1="110" y1="680" x2="790" y2="390"/>
+    <line x1="140" y1="420" x2="760" y2="710"/>
+  </g>
+  <!-- Crisp sweeping ink trajectories -->
+  <g fill="none" stroke="#141414" stroke-width="2">
+    <path d="M 150 760 Q 410 340 760 280"/>
+    <path d="M 190 810 Q 450 410 730 350" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="450" cy="540" r="165"/>
+  </g>
+  <!-- Prussian blue primary arc -->
+  <g fill="none" stroke="#1e3a8a" stroke-width="3">
+    <path d="M 220 740 C 340 430, 520 350, 740 310"/>
+    <polygon points="740,310 704,302 716,334" fill="#1e3a8a"/>
+    <circle cx="450" cy="540" r="56" fill="#1e3a8a" fill-opacity="0.08"/>
+  </g>
+  <!-- Vermilion star point -->
+  <circle cx="618" cy="368" r="8" fill="#c81e1e"/>
+  <circle cx="618" cy="368" r="20" fill="none" stroke="#c81e1e" stroke-width="1.2" stroke-opacity="0.45"/>
+  <!-- Editorial plate typography -->
+  <g fill="#141414" font-family="Georgia, 'Songti SC', serif">
+    <text x="450" y="960" text-anchor="middle" font-size="68" letter-spacing="14" font-weight="400">07</text>
+  </g>
+  <g fill="#525252" font-family="'SF Mono', ui-monospace, monospace" font-size="18" letter-spacing="8">
+    <text x="450" y="1012" text-anchor="middle">HORIZON // ASTROLABE</text>
+  </g>
+</svg>

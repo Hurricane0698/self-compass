@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="一份结合 ACGN 角色对照、黑色幽默彩蛋与深度解析的中文九型人格探索网站。">
+  <title>内在罗盘 · 九型人格 × ACGN 档案</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <div class="stress-banner" id="stress-banner" hidden>
+    <div class="wrap stress-banner-inner">
+      <span id="stress-banner-text"></span>
+      <button class="stress-exit" type="button" data-action="exit-stress">恢复冷静模式</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <button class="brand" type="button" data-action="home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>内在罗盘</span>
+      </button>
+
+      <nav class="nav-links" id="report-nav" aria-label="报告章节" hidden>
+        <a href="#matrix">九型矩阵</a>
+        <a href="#spec">人格展签</a>
+        <a href="#ch-01">深度解析</a>
+        <a href="#ch-05">彩蛋档案</a>
+        <a href="#ch-06">动漫同频</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="serial-trigger" type="button" id="header-serial" data-action="serial-click" title="连续点击 3 次触发彩蛋" hidden></button>
+        <button class="btn-sharp btn-sharp-ghost" type="button" id="header-pdf" data-action="print-pdf" hidden>保存 PDF</button>
+        <button class="btn-sharp" type="button" id="header-poster" data-action="open-poster" hidden>3:4 档案卡</button>
+        <a class="star-link" id="header-star" href="https://github.com/Hurricane0698/self-compass" target="_blank" rel="noreferrer" aria-label="在 GitHub 给本项目点 Star" title="喜欢这个测试？来 GitHub 点颗 Star">
+          <svg class="star-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+          <span class="star-label">Star</span>
+          <span class="star-count" id="star-count" hidden></span>
+        </a>
+        <button class="theme-toggle" type="button" id="theme-toggle" data-action="toggle-theme" aria-pressed="false" title="切换明 / 暗主题">暗色</button>
+        <button class="btn-text" type="button" data-action="about">关于</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ── HOME VIEW ── -->
+    <div id="home-view">
+      <section class="home-hero">
+        <div class="hero-watermark" aria-hidden="true">ARCHETYPE</div>
+        <div class="wrap home-hero-grid">
+          <div class="home-copy">
+            <div class="eyebrow-row">ENNEAGRAM × ACGN // 九型人格角色展签</div>
+            <h1 id="home-title" tabindex="-1">如果人生是一部番，<br>你拿的是哪张<strong>主角底牌</strong>？</h1>
+            <p class="home-intro">
+              在关系、选择与压力里，你习惯先留意什么、最怕失去什么？花 7 分钟答完主测，匹配你的九型人格、同频动漫角色与可保存的 3:4 展签卡。
+            </p>
+            <div id="friend-invite-banner" class="invite-slip" hidden></div>
+            <div class="home-actions">
+              <button id="start-button" class="btn-sharp" type="button" data-action="start">开始测试</button>
+              <button id="demo-button" class="btn-sharp btn-sharp-ghost" type="button" data-action="demo">先看一份成品示例</button>
+              <button id="home-reset" class="btn-text" type="button" data-action="reset" hidden>清除重测</button>
+            </div>
+            <p class="home-meta">54 题主测（约 7 分钟） · 可选 21 题番外彩蛋 · 答案仅留本地浏览器</p>
+          </div>
+
+          <div class="home-fan-col">
+            <div class="fan-stage" id="hero-fan">
+              <button type="button" class="fan-card is-left" data-action="demo-type" data-type="6">
+                <div class="fan-card-top"><span>NO. 06</span><span>忠诚型</span></div>
+                <img src="./assets/characters/3-loid.webp" alt="6号 劳埃德·福杰">
+                <div class="fan-card-foot"><strong>劳埃德·福杰</strong><span>间谍过家家</span></div>
+              </button>
+              <button type="button" class="fan-card is-center" data-action="demo-type" data-type="5">
+                <div class="fan-card-top"><span>NO. 05</span><span>理智型</span></div>
+                <img src="./assets/characters/5-frieren.webp" alt="5号 芙莉莲" fetchpriority="high">
+                <div class="fan-card-foot"><strong>芙莉莲</strong><span>葬送的芙莉莲</span></div>
+              </button>
+              <button type="button" class="fan-card is-right" data-action="demo-type" data-type="7">
+                <div class="fan-card-top"><span>NO. 07</span><span>活跃型</span></div>
+                <img src="./assets/characters/7-gojo.webp" alt="7号 五条悟">
+                <div class="fan-card-foot"><strong>五条悟</strong><span>咒术回战</span></div>
+              </button>
+            </div>
+            <div class="fan-controls">
+              <span>9 型 · 54 位权威共识动漫角色对照</span>
+              <button type="button" class="btn-text" data-action="cycle-fan">换一组展签 ↻</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9-Type ACGN Character Roster Strip -->
+      <section class="roster-strip" aria-label="九型动漫群像展目">
+        <div class="wrap">
+          <div class="roster-grid" id="home-roster"></div>
+        </div>
+      </section>
+
+      <section class="band-white">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">PREVIEW // 测完你会带走什么</span>
+              <h2 class="sec-title">一份能收藏、能对照、也能拿去晒的<strong>完整档案</strong></h2>
+            </div>
+            <button class="btn-text" type="button" data-action="demo" style="text-decoration:underline; text-underline-offset:4px;">点开完整示例报告 →</button>
+          </div>
+
+          <div class="specimen-grid">
+            <!-- Specimen 01: 3:4 Shareable Gallery Ticket -->
+            <article class="specimen-item" data-action="demo" role="button" tabindex="0">
+              <div class="specimen-frame">
+                <div class="mini-ticket">
+                  <div class="mini-ticket-head">
+                    <span>内在罗盘</span>
+                    <span>NO. 05-W4-SP</span>
+                  </div>
+                  <div class="mini-ticket-art">
+                    <img src="./assets/characters/5-frieren.webp" alt="5号 芙莉莲 展签式档案卡预览" loading="lazy">
+                  </div>
+                  <div class="mini-ticket-title">5号 · 高塔观测者</div>
+                  <div class="mini-ticket-code">5w4 · sp5 筑城者 · 531</div>
+                  <div class="mini-ticket-note">出厂附注：浏览器标签页比朋友圈还拥挤。</div>
+                </div>
+              </div>
+              <div class="specimen-caption">
+                <span class="specimen-index">01 // PNG ARCHIVE CARD</span>
+                <h3>3:4 展签式档案卡</h3>
+                <p>自选同频本命角色、完整配方编码与一句吐槽附注，一键导出高清 PNG 分享图。</p>
+              </div>
+            </article>
+
+            <!-- Specimen 02: 3x3 Matrix + 7-Chapter PDF Report -->
+            <article class="specimen-item" data-action="demo" role="button" tabindex="0">
+              <div class="specimen-frame">
+                <div class="mini-report">
+                  <div class="mini-report-label">3×3 九型能量矩阵</div>
+                  <div class="mini-matrix" aria-hidden="true">
+                    <span class="mm muted-heart">02</span>
+                    <span class="mm solid-head">05</span>
+                    <span class="mm muted-gut">08</span>
+                    <span class="mm solid-heart">03</span>
+                    <span class="mm muted-head">06</span>
+                    <span class="mm muted-gut">09</span>
+                    <span class="mm muted-heart">04</span>
+                    <span class="mm muted-head">07</span>
+                    <span class="mm solid-gut">01</span>
+                  </div>
+                  <div class="mini-chapters">
+                    <div><span>01</span> 灵魂底色与底层渴望</div>
+                    <div><span>03</span> 高光优势与现实盲区</div>
+                    <div><span>04</span> 亲密、友情与职场组队</div>
+                    <div><span>06</span> 动漫同频 · L / 芙莉莲 / 猫猫</div>
+                  </div>
+                  <div class="mini-pdf-tag">A4 矢量排版 · 支持保存完整 PDF</div>
+                </div>
+              </div>
+              <div class="specimen-caption">
+                <span class="specimen-index">02 // 7-CHAPTER REPORT &amp; PDF</span>
+                <h3>九型矩阵与 7 章深度报告</h3>
+                <p>看清主型、侧翼、三型高点与日常练习，支持一键存成干净的 A4 PDF 慢慢读。</p>
+              </div>
+            </article>
+
+            <!-- Specimen 03: Bonus Easter Egg & Duo Compatibility -->
+            <article class="specimen-item" data-action="demo" role="button" tabindex="0">
+              <div class="specimen-frame">
+                <div class="mini-bonus">
+                  <div class="mini-stamp">BONUS UNLOCKED</div>
+                  <div class="mini-bonus-title">深夜咖啡因结界师</div>
+                  <div class="mini-bonus-drop">掉落：《绝对领域单人通行证》</div>
+                  <div class="mini-alert">压力态 5 → 7：自动为您打开 19 个无关百科标签页。</div>
+                  <div class="mini-duo">
+                    <span>DUO // 好友相性</span>
+                    <strong>5号 × 8号 · 军师与破局者</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="specimen-caption">
+                <span class="specimen-index">03 // EASTER EGGS &amp; DUO</span>
+                <h3>番外彩蛋与好友相性</h3>
+                <p>加测解锁本能表里形态、隐藏称号与压力态彩蛋，发给朋友还能测双人羁绊。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── QUIZ VIEW ── -->
+    <section id="quiz-view" class="quiz-section" aria-labelledby="quiz-title" hidden>
+      <div class="wrap quiz-wrap">
+        <header class="quiz-heading">
+          <div id="quiz-kind" class="eyebrow-row"></div>
+          <h1 id="quiz-title" tabindex="-1"></h1>
+          <p id="quiz-instructions" class="quiz-sub"></p>
+        </header>
+
+        <div class="quiz-progress">
+          <div class="quiz-progress-meta">
+            <span id="quiz-page"></span>
+            <span id="quiz-count"></span>
+          </div>
+          <div id="progress-bar" class="progress-track" role="progressbar" aria-label="总体作答进度" aria-valuemin="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <form id="quiz-form" novalidate>
+          <p id="quiz-error" class="form-error" role="status"></p>
+          <div id="questions" class="question-stack"></div>
+          <div class="quiz-actions">
+            <button id="quiz-back" class="btn-sharp btn-sharp-ghost" type="button" data-action="back">上一页</button>
+            <button id="quiz-return" class="btn-text" type="button" data-action="report" hidden>回到结果</button>
+            <button id="quiz-next" class="btn-sharp" type="submit">下一页</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── REPORT VIEW ── -->
+    <section id="report-view" aria-labelledby="report-title" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>内在罗盘 · INNER COMPASS</span>
+      <div class="footer-links">
+        <a class="footer-star" href="https://github.com/Hurricane0698/self-compass" target="_blank" rel="noreferrer">GitHub 开源 · 点颗 ★ Star ↗</a>
+        <button class="btn-text" type="button" data-action="about">计分规则与来源</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── ABOUT MODAL ── -->
+  <dialog id="about-dialog" class="modal" aria-labelledby="about-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-kicker">METHODOLOGY &amp; SOURCES</span>
+        <h2 id="about-title">关于这份测试</h2>
+      </div>
+      <div class="modal-body">
+        <p>题目按九型人格核心主题编写，仅供个人自我探索与同好娱乐。九型人格在心理学界的信度与效度研究并无统一定论，本问卷未建立常模，请把结果放回真实生活经验里核对。</p>
+        <dl class="method-list">
+          <dt>计分方式</dt>
+          <dd>主测共 54 题，每型 6 题、每题 1–5 分，等权相加为 6–30 分。</dd>
+          <dt>主型、侧翼与三型（Tritype）</dt>
+          <dd>主型取九型最高分；侧翼比较相邻两型（1 与 9 相邻）；三型分别取心（2/3/4）、脑（5/6/7）、腹（8/9/1）三组最高分按高到低排列，保留同分与 2 分以内对照提示。</dd>
+          <dt>附加题与番外彩蛋</dt>
+          <dd>18 道本能偏好题比较自保（SP）、社会（SO）与一对一（SX），独立计分；末尾 3 道番外情境题不计入分数，仅用于触发隐藏称号与道具彩蛋。</dd>
+          <dt>隐私与开源</dt>
+          <dd>所有答题记录仅存于当前浏览器 localStorage，零后端上传。项目采用 MIT 开源许可。</dd>
+        </dl>
+        <div class="source-links">
+          <a href="https://mp.weixin.qq.com/s/rLeJXisI3vLS79pYv0suJQ" rel="noreferrer" target="_blank">砺以锋 · 九型人格与 ACGN 理论指南 ↗</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/33332604/" rel="noreferrer" target="_blank">Hook 等 · 九型人格文献综述 ↗</a>
+        </div>
+      </div>
+      <form method="dialog" class="modal-foot">
+        <button class="btn-sharp" value="close">关闭</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ── RESET MODAL ── -->
+  <dialog id="reset-dialog" class="modal" aria-labelledby="reset-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-kicker">CONFIRM RESET</span>
+        <h2 id="reset-title">重新开始测试？</h2>
+      </div>
+      <div class="modal-body">
+        <p>当前浏览器里的主测、本能加测与彩蛋作答记录都会清除。</p>
+      </div>
+      <form method="dialog" class="modal-foot">
+        <button class="btn-sharp btn-sharp-ghost" value="cancel" autofocus>取消</button>
+        <button class="btn-sharp" value="reset">清除并重测</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ── 3:4 POSTER MODAL ── -->
+  <dialog id="poster-dialog" class="poster-modal" aria-labelledby="poster-dialog-title">
+    <div class="poster-card" id="poster-card-preview"></div>
+    <div class="poster-actions">
+      <button class="btn-sharp btn-sharp-ghost poster-btn-light" type="button" data-action="copy-share">复制好友相性链接</button>
+      <button class="btn-sharp" type="button" data-action="download-poster">下载 3:4 PNG</button>
+      <button class="btn-sharp btn-sharp-ghost poster-btn-light" type="button" data-action="close-poster">关闭</button>
+    </div>
+    <p id="poster-status" class="poster-status" role="status"></p>
+  </dialog>
+
+  <noscript><p class="wrap form-error" style="padding:2rem 0;">请启用 JavaScript 后作答并查看结果。</p></noscript>
+</body>
+</html>
