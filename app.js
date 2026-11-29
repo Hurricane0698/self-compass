@@ -59,7 +59,7 @@ function renderHomeRoster() {
   roster.innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((g) => {
     const c = reports[g].characters[0];
     return `<button type="button" class="roster-chip" data-action="demo-type" data-type="${g}" title="点击预览 ${g}号 ${reports[g].archetype}">
-      <img src="${c.image}" alt="${c.name}" loading="lazy">
+      <img src="${c.image}" alt="${c.name}" decoding="async">
       <span class="roster-chip-num">0${g} · ${types[g].name}</span>
       <span class="roster-chip-name">${c.name}</span>
     </button>`;
